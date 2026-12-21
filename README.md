@@ -61,3 +61,22 @@ Factors to Consider
 - Using quantum fluctuations to model uncertainty
 - Simulation of "wave function collapse" for critical events
 - Entanglement between related factors (e.g., climate-geology)
+
+## Spherical Energy Balance & Magnetic Shielding Hypothesis (v2)
+
+To test the hypothesis that partial weakenings of Earth's magnetic shield
+directly increase crustal temperatures by admitting more solar energy, v2
+models Earth as a sphere of radius $R = 6.371 \times 10^6\text{ m}$ with an
+internal core radius $r_c$ and a geomagnetic shielding factor $\eta(B) \in [0, 1]$:
+
+$$C \frac{dT}{dt} = \frac{S_0}{4}(1 - \alpha) + F_{\text{geo}}\left(\frac{r_c}{R}\right)^2 + F_{\text{sw}}\,[1 - \eta(B)] - \varepsilon \sigma T^4$$
+
+- $C$ ($\text{J}\,\text{m}^{-2}\,\text{K}^{-1}$): effective areal heat capacity of the surface layer (atmosphere, upper ocean, and shallow crust).
+- $T$ ($\text{K}$): global mean surface temperature.
+- $S_0 \approx 1361\text{ W}\,\text{m}^{-2}$: total solar irradiance (uncharged photons, unaffected by magnetic field $\vec{B}$); the factor $1/4$ projects the solar disk area ($\pi R^2$) onto the full spherical surface ($4\pi R^2$).
+- $\alpha \approx 0.30$: planetary Bond albedo (reflected fraction).
+- $F_{\text{geo}}(r_c/R)^2 \approx 0.09\text{ W}\,\text{m}^{-2}$: mean geothermal heat flux reaching the surface from the interior.
+- $F_{\text{sw}}$ ($\text{W}\,\text{m}^{-2}$): average charged-particle solar wind and storm power density modulated by magnetic shielding $\eta(B)$.
+- $\varepsilon$ (dimensionless, $\approx 0.61$ effective) and $\sigma = 5.670374 \times 10^{-8}\text{ W}\,\text{m}^{-2}\,\text{K}^{-4}$: effective emissivity (capturing greenhouse trapping) and Stefan-Boltzmann constant.
+
+Because $F_{\text{sw}}$ is orders of magnitude smaller than $(S_0/4)(1-\alpha)$ and deposits energy mostly in the upper atmosphere, lowering $\eta(B)$ primarily increases radiation and geomagnetic infrastructure risk rather than directly heating the crust.
