@@ -62,6 +62,7 @@ Factors to Consider
 - Simulation of "wave function collapse" for critical events
 - Entanglement between related factors (e.g., climate-geology)
 
+
 ## Spherical Energy Balance & Magnetic Shielding Hypothesis (v2)
 
 To test the hypothesis that partial weakenings of Earth's magnetic shield
