@@ -119,5 +119,27 @@ Run only the `v2` thermal balance module without executing `v1`:
 | `--skip-v1` | off | Skips running `quantum_earth_timeline.sh` and runs only `v2`. |
 | `--` | none | Forwards all remaining arguments directly to `quantum_earth_timeline.sh`. |
 
+#### Example Output (`--skip-v1`)
+
+Baseline run (`--albedo 0.30 --emissivity 0.612 --shield-eta 0.95 --solar-wind 0.01`):
+
+```text
+=== [v2] Bilancio termico sferico ===
+P_in=238.2655 W/m^2 | P_mag=0.00050 W/m^2 | Net=-0.9766 W/m^2 | dT/dt=-0.15410 K/yr | T_eq=287.86 K (14.71 C)
+```
+
+Weakened shield with stronger solar wind (`--skip-v1 --shield-eta 0.20 --solar-wind 0.05`):
+
+```text
+=== [v2] Bilancio termico sferico ===
+P_in=238.3050 W/m^2 | P_mag=0.04000 W/m^2 | Net=-0.9371 W/m^2 | dT/dt=-0.14786 K/yr | T_eq=287.87 K (14.72 C)
+```
+
+Slightly lower effective emissivity (`--skip-v1 --emissivity 0.606`):
+
+```text
+=== [v2] Bilancio termico sferico ===
+P_in=238.2655 W/m^2 | P_mag=0.00050 W/m^2 | Net=1.3689 W/m^2 | dT/dt=0.21600 K/yr | T_eq=288.57 K (15.42 C)
+```
 
 
