@@ -81,3 +81,43 @@ $$C \frac{dT}{dt} = \frac{S_0}{4}(1 - \alpha) + F_{\text{geo}}\left(\frac{r_c}{R
 - $\varepsilon$ (dimensionless, $\approx 0.61$ effective) and $\sigma = 5.670374 \times 10^{-8}\text{ W}\,\text{m}^{-2}\,\text{K}^{-4}$: effective emissivity (capturing greenhouse trapping) and Stefan-Boltzmann constant.
 
 Because $F_{\text{sw}}$ is orders of magnitude smaller than $(S_0/4)(1-\alpha)$ and deposits energy mostly in the upper atmosphere, lowering $\eta(B)$ primarily increases radiation and geomagnetic infrastructure risk rather than directly heating the crust.
+
+### Usage (`quantum_earth_timeline_v2.sh`)
+
+`quantum_earth_timeline_v2.sh` wraps `quantum_earth_timeline.sh` and then computes the spherical energy balance. Keep both files in the same directory and make `v2` executable:
+
+```bash
+chmod +x quantum_earth_timeline_v2.sh
+```
+
+Run both `v1` and `v2` with default baseline values:
+
+```bash
+./quantum_earth_timeline_v2.sh
+```
+
+Test custom parameters or forward extra arguments to `v1` after `--`:
+
+```bash
+./quantum_earth_timeline_v2.sh --shield-eta 0.20 --solar-wind 0.05 --
+```
+
+Run only the `v2` thermal balance module without executing `v1`:
+
+```bash
+./quantum_earth_timeline_v2.sh --skip-v1 --emissivity 0.606
+```
+
+#### Options
+
+| Flag | Default | Description |
+| --- | --- | --- |
+| `--albedo <val>` | `0.30` | Planetary Bond albedo (`0` to `1`). |
+| `--emissivity <val>` | `0.612` | Effective infrared emissivity (greenhouse trapping). |
+| `--shield-eta <val>` | `0.95` | Geomagnetic shielding efficiency (`0` = no shield, `1` = full). |
+| `--solar-wind <val>` | `0.01` | Charged-particle solar wind power density ($\text{W}\,\text{m}^{-2}$). |
+| `--skip-v1` | off | Skips running `quantum_earth_timeline.sh` and runs only `v2`. |
+| `--` | none | Forwards all remaining arguments directly to `quantum_earth_timeline.sh`. |
+
+
+
